@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yusril Hasan | Creative Digital Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --main: #00f7ff;
+  --bg: #05080f;
+  --card: rgba(255,255,255,0.05);
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #0b1220, #05080f);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* GLOW BACKGROUND */
+.glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: var(--main);
+  filter: blur(150px);
+  opacity: 0.15;
+  z-index: -1;
+  animation: float 10s infinite alternate;
+}
+
+.glow.g1 { top: 10%; left: 5%; }
+.glow.g2 { bottom: 10%; right: 5%; }
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(100px); }
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(5,8,15,0.7);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  z-index: 1000;
+}
+
+.nav-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.logo {
+  font-family: "Orbitron", sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--main);
+}
+
+nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: var(--text);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: var(--main);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.1;
+}
+
+.hero span {
+  color: var(--main);
+}
+
+.hero p {
+  margin: 20px 0;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-main {
+  background: var(--main);
+  color: #000;
+}
+
+.btn-main:hover {
+  transform: scale(1.05);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--main);
+  color: var(--main);
+}
+
+.btn-outline:hover {
+  background: var(--main);
+  color: #000;
+}
+
+/* HERO CARD */
+.hero-card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 0 30px rgba(0,247,255,0.15);
+}
+
+.hero-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+/* SECTION */
+section {
+  padding: 100px 0;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.title h2 {
+  font-size: 36px;
+}
+
+.title span {
+  color: var(--main);
+}
+
+.title p {
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+/* SKILLS */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.skill-box {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: 0.4s;
+}
+
+.skill-box:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 0 25px rgba(0,247,255,0.25);
+}
+
+.skill-box h3 {
+  color: var(--main);
+  margin-bottom: 10px;
+}
+
+/* TIMELINE */
+.timeline {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.timeline-item {
+  background: var(--card);
+  padding: 20px;
+  border-left: 3px solid var(--main);
+  border-radius: 12px;
+}
+
+/* PORTFOLIO */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.portfolio-item {
+  background: var(--card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: 0.4s;
+}
+
+.portfolio-item:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 30px rgba(0,247,255,0.25);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.portfolio-item div {
+  padding: 18px;
+}
+
+/* STATS */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 25px;
+  text-align: center;
+}
+
+.stat-box {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.stat-box h3 {
+  font-size: 36px;
+  color: var(--main);
+}
+
+/* CONTACT */
+.contact-box {
+  background: var(--card);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container nav-box">
+    <div class="logo">YUSRIL</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h1>Creative Digital<br><span>Portfolio</span></h1>
+      <p>
+        I am a Digital Creative & IT Specialist focused on video editing,
+        graphic design, social media marketing, and IT support. I build
+        creative digital solutions and technical systems.
+      </p>
+      <div class="hero-buttons">
+        <a href="#portfolio"><button class="btn btn-main">View Portfolio</button></a>
+        <a href="CV.pdf" download><button class="btn btn-outline">Download CV</button></a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Core Expertise</h3>
+      <p>🎬 Video Editing</p>
+      <p>🎨 Graphic Design</p>
+      <p>📊 Social Media Marketing</p>
+      <p>💻 IT Support</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="title">
+      <h2>My <span>Skills</span></h2>
+      <p>Creative & technical capabilities</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-box">
+        <h3>Video Editing</h3>
+        <p>Professional cinematic editing using Adobe Premiere Pro and CapCut.</p>
+      </div>
+      <div class="skill-box">
+        <h3>Graphic Design</h3>
+        <p>Branding, posters, and digital visuals using Photoshop & Illustrator.</p>
+      </div>
+      <div class="skill-box">
+        <h3>Social Media Marketing</h3>
+        <p>Content strategy, analytics, and audience growth.</p>
+      </div>
+      <div class="skill-box">
+        <h3>IT Support</h3>
+        <p>System maintenance, troubleshooting, and network management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="title">
+      <h2>Work <span>Experience</span></h2>
+      <p>Professional journey</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>PSPP Jakarta</h3>
+        <p>IT Support & Social Media Marketing</p>
+        <p>• Creating visual content and managing social media strategy</p>
+        <p>• Maintaining IT systems and devices</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="container">
+    <div class="title">
+      <h2>Creative <span>Stats</span></h2>
+      <p>Professional highlights</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <h3>50+</h3>
+        <p>Creative Projects</p>
+      </div>
+      <div class="stat-box">
+        <h3>3+</h3>
+        <p>Years Experience</p>
+      </div>
+      <div class="stat-box">
+        <h3>10+</h3>
+        <p>Brands & Clients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="title">
+      <h2>Featured <span>Works</span></h2>
+      <p>Selected creative projects</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1527430253228-e93688616381" alt="">
+        <div>
+          <h4>Video Editing Project</h4>
+          <p>Cinematic video content for digital platforms.</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1527434001020-4c4c3d98f9c5" alt="">
+        <div>
+          <h4>Graphic Design</h4>
+          <p>Creative branding and visual identity design.</p>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786" alt="">
+        <div>
+          <h4>Social Media Campaign</h4>
+          <p>Content strategy and audience engagement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h2>Let’s Work Together</h2>
+      <p>Email: yusrilharsya@gmail.com</p>
+      <p>Instagram: @yusrilhasan</p>
+      <p>YouTube: @yushahaa</p>
+      <p>WhatsApp: +62 878 1750 2154</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Yusril Hasan — Creative Digital Portfolio
+</footer>
+
+</body>
+</html>
